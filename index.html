@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Basta Website</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #050805;
+        font-family: Arial, sans-serif;
+      }
+
+      /* glow background */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 120, 0.15),
+          transparent 70%
+        );
+        filter: blur(50px);
+      }
+
+      .calculator {
+        position: relative;
+        width: 320px;
+        padding: 20px;
+        border-radius: 18px;
+        background: rgba(10, 20, 10, 0.85);
+        box-shadow: 0 0 25px rgba(0, 255, 120, 0.2);
+        border: 1px solid rgba(0, 255, 120, 0.3);
+        backdrop-filter: blur(10px);
+      }
+
+      .display {
+        height: 70px;
+        background: #020402;
+        color: #00ff88;
+        font-size: 28px;
+        text-align: right;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        overflow-x: auto;
+        box-shadow: inset 0 0 10px rgba(0, 255, 120, 0.2);
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      button {
+        height: 55px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: #0d1a10;
+        color: #00ff88;
+        transition: 0.2s;
+        box-shadow: 0 0 8px rgba(0, 255, 120, 0.1);
+      }
+
+      button:hover {
+        background: #0f2a18;
+        box-shadow: 0 0 12px rgba(0, 255, 120, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .operator {
+        color: #39ff14;
+      }
+
+      .equal {
+        grid-column: span 2;
+        background: #00ff88;
+        color: #001a0a;
+        font-weight: bold;
+      }
+
+      .equal:hover {
+        background: #00cc66;
+      }
+
+      .clear {
+        color: #ff4d4d;
+      }
+
+      .clear:hover {
+        background: rgba(255, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="calculator">
+      <div id="display" class="display">0</div>
+
+      <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button class="operator" onclick="append('/')">÷</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <script>
+      let display = document.getElementById("display");
+
+      function append(value) {
+        if (display.innerText === "0") {
+          display.innerText = value;
+        } else {
+          display.innerText += value;
+        }
+      }
+
+      function clearDisplay() {
+        display.innerText = "0";
+      }
+
+      function deleteLast() {
+        display.innerText = display.innerText.slice(0, -1) || "0";
+      }
+
+      function calculate() {
+        try {
+          display.innerText = eval(display.innerText);
+        } catch {
+          display.innerText = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
